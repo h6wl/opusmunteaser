@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPUS MUN - To be unveiled</title>
+    <meta name="description" content="OPUS MUN — Model United Nations conference in Sharqiyah, March 26-27, 2027. To be unveiled.">
+    <meta name="theme-color" content="#000000">
+
+    <!-- link preview (WhatsApp, Instagram, Discord, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="OPUS MUN — To be unveiled">
+    <meta property="og:description" content="Sharqiyah • March 26-27, 2027">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Courier New, monospace' font-size='46' font-weight='bold' fill='%23fff'%3EO%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- if JavaScript is off, skip the entry screen and show the teaser -->
+    <noscript>
+        <style>
+            .entry-screen { display: none; }
+            .teaser-box { opacity: 1; }
+            #typewriterText::after { content: 'To be unveiled.'; animation: none; }
+        </style>
+    </noscript>
+</head>
+
+<body>
+
+    <!-- entry screen -->
+    <div class="entry-screen" id="entryScreen" role="button" tabindex="0" aria-label="Unfold OPUS MUN teaser">
+        <div class="unfold-text">[ click here to unfold ]</div>
+    </div>
+
+    <!-- teaser -->
+    <div class="teaser-box" id="teaserBox">
+        <span class="hud-top">SHARQIYAH • MARCH 26-27, 2027</span>
+
+        <div class="center-content">
+            <h1>OPUS MUN</h1>
+            <p>
+                <span class="visually-hidden">To be unveiled.</span>
+                <span id="typewriterText" aria-hidden="true"></span>
+            </p>
+        </div>
+
+        <!-- Instagram & contact links -->
+        <div class="hud-footer">
+            <a href="https://www.instagram.com/opusmun.sa/" target="_blank" rel="noopener noreferrer" class="hud-bottom">
+                @OPUSMUN.SA
+            </a>
+            <div class="hud-contacts">
+                <a href="https://wa.me/966539577357" target="_blank" rel="noopener noreferrer" class="hud-contact">
+                    SG: ZAIN HASSAN — +966 53 957 7357
+                </a>
+                <span class="hud-divider" aria-hidden="true">•</span>
+                <a href="https://wa.me/966552427564" target="_blank" rel="noopener noreferrer" class="hud-contact">
+                    DSG: MOHAMMED MAGHRIBI — +966 55 242 7564
+                </a>
+            </div>
+            <a href="mailto:OPUSMUN.sa@gmail.com" class="hud-contact">
+                OPUSMUN.sa@gmail.com
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const entryScreen = document.getElementById('entryScreen');
+        const teaserBox = document.getElementById('teaserBox');
+        const typewriterText = document.getElementById('typewriterText');
+
+        // typewriter effect
+        const message = 'To be unveiled.';
+        let charIndex = 0;
+
+        function typeNextChar() {
+            if (charIndex < message.length) {
+                typewriterText.textContent += message.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeNextChar, 95); // how fast letters show up
+            }
+        }
+
+        // unfold on click, Enter or Space
+        let unfolded = false;
+
+        function unfold() {
+            if (unfolded) return;
+            unfolded = true;
+            entryScreen.classList.add('unfolded');
+            teaserBox.classList.add('revealed');
+            setTimeout(typeNextChar, 600);
+        }
+
+        entryScreen.addEventListener('click', unfold);
+        document.addEventListener('keydown', (e) => {
+            if (!unfolded && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                unfold();
+            }
+        });
+
+        // flashlight follows the mouse or finger (max one update per frame)
+        let lightX = 0;
+        let lightY = 0;
+        let frameRequested = false;
+
+        function moveFlashlight(x, y) {
+            lightX = x;
+            lightY = y;
+            if (frameRequested) return;
+            frameRequested = true;
+            requestAnimationFrame(() => {
+                document.body.style.setProperty('--mouse-x', `${lightX}px`);
+                document.body.style.setProperty('--mouse-y', `${lightY}px`);
+                frameRequested = false;
+            });
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            moveFlashlight(e.clientX, e.clientY);
+        });
+
+        function handleTouch(e) {
+            if (e.touches[0]) {
+                moveFlashlight(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }
+
+        document.addEventListener('touchstart', handleTouch, { passive: true });
+        document.addEventListener('touchmove', handleTouch, { passive: true });
+    </script>
+
+</body>
+</html>

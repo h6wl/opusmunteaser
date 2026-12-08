@@ -1,0 +1,323 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Special Elite', 'Courier New', Courier, monospace;
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --darkness: 0.88;
+  background:
+    radial-gradient(460px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 42%, transparent 72%),
+    #000000;
+  background-attachment: fixed;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  overflow: hidden;
+}
+
+/* animated static TV noise */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  animation: tvStatic 0.25s steps(1) infinite;
+}
+
+/* CRT scanlines + darkness outside the flashlight */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(420px circle at var(--mouse-x) var(--mouse-y), transparent 0%, rgba(0, 0, 0, calc(var(--darkness) * 0.5)) 55%, rgba(0, 0, 0, var(--darkness)) 100%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* phones/tablets: no mouse, so keep the edges readable */
+@media (hover: none) {
+  body {
+    --darkness: 0.6;
+  }
+}
+
+/* hides text visually but keeps it for screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.teaser-box {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 36px 20px;
+
+  opacity: 0;
+}
+
+/* better to keep the animation in a separate section just in case I need to change timings */
+.teaser-box.revealed {
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+.hud-top {
+  font-size: clamp(0.75rem, 1.2vw, 0.95rem);
+  color: #7a7a7a;
+  letter-spacing: 0.14em;
+}
+
+.center-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 4.8rem);
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+
+  background: linear-gradient(180deg, #ffffff 25%, #8a8a8a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: float 3.5s ease-in-out infinite;
+}
+
+p {
+  font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+  line-height: 1.8;
+  color: #8a8a8a;
+  letter-spacing: 0.06em;
+  margin-top: 28px;
+  min-height: 1.8em;
+}
+
+#typewriterText::after {
+  content: '_';
+  margin-left: 2px;
+  animation: blink 0.8s steps(1) infinite;
+}
+
+.hud-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.hud-bottom {
+  font-size: clamp(0.8rem, 1.3vw, 1rem);
+  color: #858585;
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  padding: 10px 6px;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.hud-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 14px;
+}
+
+.hud-contact {
+  font-size: clamp(0.72rem, 1.05vw, 0.85rem);
+  color: #707070;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  padding: 10px 6px;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.hud-bottom:hover,
+.hud-bottom:focus-visible,
+.hud-contact:hover,
+.hud-contact:focus-visible {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.hud-divider {
+  color: #3d3d3d;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 600px) {
+  .hud-divider {
+    display: none;
+  }
+}
+
+/* short screens (phones sideways): allow scrolling instead of cutting content off */
+@media (max-height: 600px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .teaser-box {
+    height: auto;
+    min-height: calc(100vh - 48px);
+    min-height: calc(100dvh - 48px);
+    gap: 24px;
+    padding: 16px 12px;
+  }
+
+  p {
+    margin-top: 12px;
+  }
+}
+
+.entry-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(500px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.05), transparent 60%),
+    #050505;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: opacity 0.9s ease, transform 0.9s ease, visibility 0.9s;
+}
+
+/* animated static TV noise */
+.entry-screen::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.16;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  animation: tvStatic 0.25s steps(1) infinite;
+}
+
+/* faint CRT TV scanlines */
+.entry-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.entry-screen.unfolded {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.entry-screen.unfolded::before {
+  animation: none;
+}
+
+.unfold-text {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(0.9rem, 1.6vw, 1.25rem);
+  color: #a3a3a3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.entry-screen:hover .unfold-text,
+.entry-screen:focus-visible .unfold-text {
+  color: #ffffff;
+}
+
+/* ---------- animations ---------- */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes tvStatic {
+  0% { transform: translate(0%, 0%); }
+  12% { transform: translate(-6%, -8%); }
+  25% { transform: translate(8%, -4%); }
+  37% { transform: translate(-4%, 9%); }
+  50% { transform: translate(9%, 6%); }
+  62% { transform: translate(-8%, 3%); }
+  75% { transform: translate(5%, -9%); }
+  87% { transform: translate(-7%, -2%); }
+  100% { transform: translate(3%, 7%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .entry-screen::before,
+  h1,
+  .unfold-text {
+    animation: none;
+  }
+}
